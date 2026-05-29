@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liam Washburn — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #222222;
+    --text: #f0f0f0;
+    --muted: #666666;
+    --accent: #4a9eff;
+    --accent2: #7c3aed;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 4rem 0 3rem;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4a9eff22, #7c3aed22);
+    border: 1px solid #4a9eff33;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 18px;
+    color: var(--accent);
+    margin: 0 auto 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 400px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-family: var(--mono);
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .hero-link:hover { border-color: #444; color: var(--text); }
+
+  /* Section */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Cards */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .card {
+    background: var(--surface);
+    padding: 1.25rem 1.5rem;
+    transition: background 0.15s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .card:hover { background: var(--surface2); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .card-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; }
+
+  .card-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .card-tech {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-left: 20px;
+    margin-bottom: 12px;
+  }
+
+  .card-footer {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: 20px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .card-links {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .card-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .card-link:hover { text-decoration: underline; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 2rem 0 3rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2.5rem 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero { animation: fadeUp 0.5s ease both; }
+  .card:nth-child(1) { animation: fadeUp 0.5s 0.1s ease both; }
+  .card:nth-child(2) { animation: fadeUp 0.5s 0.15s ease both; }
+  .card:nth-child(3) { animation: fadeUp 0.5s 0.2s ease both; }
+  .card:nth-child(4) { animation: fadeUp 0.5s 0.25s ease both; }
+  .card:nth-child(5) { animation: fadeUp 0.5s 0.3s ease both; }
+  .card:nth-child(6) { animation: fadeUp 0.5s 0.35s ease both; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="avatar">LW</div>
+    <h1>Liam Washburn</h1>
+    <p>Data Science graduate building ML systems, data pipelines, and real-world applications. Planning to pursue a Master's in Data Science.</p>
+    <div class="hero-links">
+      <a class="hero-link" href="https://github.com/liamwashburn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a class="hero-link" href="https://linkedin.com/in/liamwashburn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="hero-link" href="mailto:washburnliam@gmail.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+
+  <div class="section-label">Projects</div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-left">
+          <div class="card-dot" style="background: var(--accent);"></div>
+          <div>
+            <div class="card-title">Maritime Vessel Anomaly Detection</div>
+            <div class="card-tech">Python · Isolation Forest · Streamlit · AIS/NOAA Data</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-desc">Built a vessel anomaly detection system using 662,000+ real AIS position records from NOAA/USCG. Uses Isolation Forest and rule-based detection to flag suspicious vessel behavior and outputs a 0-100 risk score per vessel. Includes an interactive Streamlit dashboard with a live vessel tracking map.</div>
+      <div class="card-footer">
+        <span class="tag">Unsupervised ML</span>
+        <span class="tag">Anomaly Detection</span>
+        <span class="tag">Geospatial</span>
+        <div class="card-links">
+          <a class="card-link" href="https://github.com/liamwashburn/maritime-anomaly-detection">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-left">
+          <div class="card-dot" style="background: var(--red);"></div>
+          <div>
+            <div class="card-title">Heart Disease Risk Classifier</div>
+            <div class="card-tech">Python · scikit-learn · SHAP</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-desc">Trained and compared 5 classifiers on 918 UCI heart failure patient records. Logistic Regression achieved 84% test accuracy. Used SHAP explainability to identify the strongest clinical predictors including ST slope, exercise-induced angina, and chest pain type.</div>
+      <div class="card-footer">
+        <span class="tag">Supervised ML</span>
+        <span class="tag">Explainable AI</span>
+        <span class="tag">Healthcare</span>
+        <div class="card-links">
+          <a class="card-link" href="https://github.com/liamwashburn/Heart-Disease-Prediction-Project">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-left">
+          <div class="card-dot" style="background: var(--green);"></div>
+          <div>
+            <div class="card-title">RxOverwatch</div>
+            <div class="card-tech">React Native · TypeScript · SQLite · Expo</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-desc">Medication management iOS app built as a URI Arts and Sciences Fellow. Features a risk scoring system that estimates missed dose likelihood and a smart notification system based on user-defined busy times. Live on the App Store.</div>
+      <div class="card-footer">
+        <span class="tag">iOS</span>
+        <span class="tag">Mobile ML</span>
+        <span class="tag">Health Tech</span>
+        <div class="card-links">
+          <a class="card-link" href="https://apps.apple.com/sg/app/rxoverwatch/id6758587220">App Store ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-left">
+          <div class="card-dot" style="background: var(--amber);"></div>
+          <div>
+            <div class="card-title">Primary Care Office Management System</div>
+            <div class="card-tech">Python · FastAPI · MySQL</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-desc">Full backend system for a primary care office with 7 database tables covering patients, appointments, billing, insurance, medical records, doctors, and rooms. Includes RESTful APIs for scheduling, patient management, and a billing system with account freeze logic.</div>
+      <div class="card-footer">
+        <span class="tag">Backend</span>
+        <span class="tag">Database Design</span>
+        <span class="tag">REST API</span>
+        <div class="card-links">
+          <a class="card-link" href="https://github.com/liamwashburn/CSC436-Group-Project">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-left">
+          <div class="card-dot" style="background: var(--accent2);"></div>
+          <div>
+            <div class="card-title">Video Game Tracker and Social Review App</div>
+            <div class="card-tech">FlutterFlow · Firebase · Dart · Gemini API</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-desc">Full-stack mobile app for searching, reviewing, and favoriting games with social features. Integrated Firebase and Cloud Functions to call the IGDB API. Added AI recommendations using the Gemini API based on users' favorited games. Deployed to Google Play beta and presented at a public expo.</div>
+      <div class="card-footer">
+        <span class="tag">Full Stack</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">AI Features</span>
+        <div class="card-links">
+          <a class="card-link" href="https://gamevault-csc305-spr2026.netlify.app/">Website ↗</a>
+          <a class="card-link" href="https://github.com/keelyfowler/video-game-305">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-left">
+          <div class="card-dot" style="background: var(--muted);"></div>
+          <div>
+            <div class="card-title">NFL Drive Outcome Prediction</div>
+            <div class="card-tech">R · nflfastR · Random Forest · Logistic Regression</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-desc">Analyzed 6,000+ NFL drives using play-by-play data from nflfastR. Built Decision Tree, Random Forest, and Multinomial Logistic Regression models to predict drive outcomes. Identified drive play count, yardline, and no-huddle rate as top predictors with around 65% classification accuracy.</div>
+      <div class="card-footer">
+        <span class="tag">Classification</span>
+        <span class="tag">Sports Analytics</span>
+        <span class="tag">R</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    liamwashburn.com &nbsp;·&nbsp; washburnliam@gmail.com
+  </div>
+
+</div>
+</body>
+</html>
